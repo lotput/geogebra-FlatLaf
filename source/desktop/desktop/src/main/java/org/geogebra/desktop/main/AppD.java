@@ -227,6 +227,7 @@ import org.geogebra.desktop.util.LoggerD;
 import org.geogebra.desktop.util.StringUtilD;
 import org.geogebra.desktop.util.UtilD;
 
+import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLightLaf;
 
 /**
@@ -569,18 +570,24 @@ public class AppD extends App implements KeyEventDispatcher, AppDI {
 		}
 	}
 
+	private static boolean isDarkTheme = false;
+
 	/**
 	 * Sets the look and feel.
-	 * 
-	 * @param isSystemLAF
-	 *            true &rarr; set system LAF, false &rarr; set cross-platform
-	 *            LAF
+	 *
+	 * @param isDark
+	 *            true &rarr; dark theme, false &rarr; light theme
 	 */
-	public static void setLAF(boolean isSystemLAF) {
+	public static void setLAF(boolean isDark) {
 		try {
 			System.setProperty("flatlaf.menuBarEmbedded", "false");
 
-			UIManager.setLookAndFeel(new FlatLightLaf());
+			if (isDark) {
+				UIManager.setLookAndFeel(new FlatDarkLaf());
+			} else {
+				UIManager.setLookAndFeel(new FlatLightLaf());
+			}
+			isDarkTheme = isDark;
 			UIManager.put("Table.showHorizontalLines", true);
 			UIManager.put("Table.showVerticalLines", true);
 			UIManager.put("Table.intercellSpacing", new Dimension(1, 1));
@@ -589,23 +596,19 @@ public class AppD extends App implements KeyEventDispatcher, AppDI {
 			System.err.println("Failed to initialize LaF");
 		}
 		try {
-			if (isSystemLAF) {
-				UIManager.setLookAndFeel(
-						UIManager.getSystemLookAndFeelClassName());
-			} else {
-				UIManager.setLookAndFeel(
-						UIManager.getCrossPlatformLookAndFeelClassName());
-			}
+			UIManager.setLookAndFeel(
+					UIManager.getCrossPlatformLookAndFeelClassName());
 		} catch (Exception e) {
 			Log.debug(e + "");
 		}
 	}
 
-	/**
-	 * Toggles between the system LAF and the cross-platform LAF
-	 */
-	public static void toggleCrossPlatformLAF() {
-		setLAF(!UIManager.getLookAndFeel().isNativeLookAndFeel());
+	public static boolean isDarkTheme() {
+		return isDarkTheme;
+	}
+
+	public static void toggleTheme() {
+		setLAF(!isDarkTheme);
 	}
 
 	/**

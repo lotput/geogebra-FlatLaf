@@ -300,10 +300,9 @@ public class GeoGebraFrame extends JFrame
 
 		// set look and feel
 		if (args.containsArg("laf")) {
-			AppD.setLAF(args.getStringValue("laf").equals("system"));
+			AppD.setLAF("dark".equals(args.getStringValue("laf")));
 		} else {
-			// system LAF for Windows and Mac; cross-platform for LINUX, others
-			AppD.setLAF(AppD.MAC_OS || AppD.WINDOWS);
+			AppD.setLAF(false);
 		}
 
 		if (args.containsArg("resetSettings")) {

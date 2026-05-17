@@ -25,10 +25,12 @@ import java.util.TreeSet;
 
 import javax.swing.AbstractAction;
 import javax.swing.ButtonGroup;
+import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JComponent;
 import javax.swing.JMenu;
 import javax.swing.JRadioButtonMenuItem;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
 import org.geogebra.common.gui.menubar.MenuInterface;
 import org.geogebra.common.kernel.ConstructionDefaults;
@@ -53,6 +55,7 @@ public class OptionsMenuD extends BaseMenu
 	private AbstractAction showOptionsAction;
 	private AbstractAction saveSettings;
 	private AbstractAction restoreDefaultSettings;
+	private JCheckBoxMenuItem darkThemeItem;
 
 	private OptionsMenuController optionsMenu;
 
@@ -69,6 +72,18 @@ public class OptionsMenuD extends BaseMenu
 
 	@Override
 	protected void initItems() {
+
+		darkThemeItem = new JCheckBoxMenuItem(
+				loc.getMenu("Theme.Dark"));
+		darkThemeItem.setSelected(AppD.isDarkTheme());
+		darkThemeItem.addActionListener(e -> {
+			AppD.toggleTheme();
+			darkThemeItem.setSelected(AppD.isDarkTheme());
+			SwingUtilities.updateComponentTreeUI(app.getFrame());
+			app.getFrame().pack();
+		});
+		add(darkThemeItem);
+		addSeparator();
 
 		getOptionsMenu().addDecimalPlacesMenu(this);
 		addSeparator();

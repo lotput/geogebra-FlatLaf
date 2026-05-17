@@ -34,6 +34,7 @@ dependencies {
     implementation(project(":jogl2"))
     implementation("org.geogebra:giac-jni")
     implementation("com.formdev:flatlaf:3.7")
+    implementation("com.formdev:flatlaf-intellij-themes:3.7")
     implementation(libs.jsObject)
     implementation(libs.openGeoProver)
     implementation(libs.jna)

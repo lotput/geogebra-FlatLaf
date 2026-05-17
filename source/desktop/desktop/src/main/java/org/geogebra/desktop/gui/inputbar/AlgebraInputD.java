@@ -317,9 +317,9 @@ public class AlgebraInputD extends JPanel implements ActionListener,
 		if (source == btnHelpToggle) {
 
 			// ==========================================
-			// hidden switch to toggle native/crossPlatform LAF
+			// hidden switch to toggle dark/light theme
 			if (app.getControlDown() && app.getShiftDown()) {
-				AppD.toggleCrossPlatformLAF();
+				AppD.toggleTheme();
 				SwingUtilities.updateComponentTreeUI(app.getFrame());
 				app.getFrame().pack();
 				return;
